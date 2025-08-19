@@ -1,11 +1,14 @@
 ""// App.tsx
 import { useState } from "react";
-import Clock from "./Clock";
-import { AcumuladoBox } from "./Sequence";
+import Clock from "./modules/clock/Clock";
+import { AcumuladoBox } from "./modules/sequence/Sequence";
 import "./App.css";
+import { Todo } from "./modules/Todo/Todo";
+import { Days } from "./modules/Days/Days";
+import { Sidebar } from "./modules/SideBar/Sidebar";
 
 function App() {
-  const [acumulado, setAcumulado] = useState(0); // segundos
+  const [acumulado, setAcumulado] = useState(0);
   const [tempoInicial, setTempoInicial] = useState(0);
   const [running, setRunning] = useState(false);
   const [time, setTime] = useState(0);
@@ -13,19 +16,12 @@ function App() {
   return (
     <div id="personal_dashboard">
       <div id="personal_dashboard_sidebar_scope">
-        <div id="personal_dashboard_sidebar_scope_container">
-          <div id="personal_dashboard_sidebar_scope_container_items">
-            <div className="personal_dashboard_sidebar_scope_container_items_item">Sessões de Estudo</div>
-            <div className="personal_dashboard_sidebar_scope_container_items_item">Temporizador</div>
-            <div className="personal_dashboard_sidebar_scope_container_items_item">Alarme</div>
-            <div className="personal_dashboard_sidebar_scope_container_items_item">Cronômetro</div>
-            <div className="personal_dashboard_sidebar_scope_container_items_item">Relógio mundial</div>
-          </div>
-        </div>
+        <Sidebar/>
       </div>
 
       <div id="personal_dashboard_main_scope">
         <div id='personal_dashboard_main_scope_time'>
+
           <div id='personal_dashboard_main_scope_time_container'>
             <Clock
               time={time}
@@ -40,16 +36,14 @@ function App() {
           </div>
 
           <div id='personal_dashboard_main_scope_todo'>
-            <div id='personal_dashboard_main_scope_todo_item' />
+            <Todo/>
           </div>
+        
         </div>
 
         <div id='personal_dashboard_main_scope_days'>
           <div id='personal_dashboard_main_scope_days_container'>
-            <div id='personal_dashboard_main_scope_days_title'>Days</div>
-            <div id='personal_dashboard_main_scope_days_value'>
-              <div id='personal_dashboard_main_scope_days_value_text'>0</div>
-            </div>
+            <Days Sequencie={5} Goal={1} Yesterday={3}/>
           </div>
 
           <div id='personal_dashboard_main_scope_sequence'>

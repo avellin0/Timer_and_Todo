@@ -61,10 +61,11 @@ export default function Clock({
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const minutes = parseInt(e.target.value);
+    
     if (!isNaN(minutes)) {
       const seconds = minutes * 60;
       setTime(seconds);
-      setTempoInicial(seconds);
+      setTempoInicial(time);
     }
   };
 
